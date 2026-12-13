@@ -38,7 +38,7 @@ for(const width of [375,1440]){
       if(!geometry)geometry=boxes;else expect(boxes,file).toEqual(geometry);
       await page.getByRole('button',{name:'Abrir índice del museo'}).click();
       await expect(page.locator('#museum-index nav b')).toHaveText(['El trimestre','Atlas','53 objetos','Infografías','Archivo','Visita']);
-      const active=file.startsWith('ficha')?'coleccion.html':file==='infografia.html'?'infografias.html':file;
+      const active=file.startsWith('ficha')?'coleccion.html':file==='infografia.html'?'infografias.html':/^dia-\d+\.html$/.test(file)?'index.html':file;
       for(const selector of ['.museum-header nav','#museum-index nav']){
         const current=page.locator(`${selector} [aria-current]`);
         if(file==='404.html')await expect(current).toHaveCount(0);

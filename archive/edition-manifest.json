@@ -704,8 +704,8 @@
     },
     {
       "path": "tests/browser/experience.spec.js",
-      "bytes": 18126,
-      "sha256": "edd760aee24147e9fe36dccf80131198da85a98ca3d4123daf3fbb16ea79ef60"
+      "bytes": 18168,
+      "sha256": "a6a79a8046db2cdcecc77bafccd60c59ef8612c64c66742945ca139ad018160e"
     },
     {
       "path": "tests/fixtures/written-content.json",
