@@ -4,6 +4,7 @@ import { visualEdition } from './visual-edition.mjs';
 import { siteHeader } from './navigation.mjs';
 import { applySharedLearning } from './shared-learning.mjs';
 import { sharedTrimester,contributors,learningConnections } from '../data/learning.mjs';
+import { bitacora } from '../data/bitacora.mjs';
 import { facts, sources, statuses, modules, threads, nodes, edges, comparisons, custody, questions, corrections } from '../data/editorial.mjs';
 const registry=JSON.parse(fs.readFileSync('data/registry.json','utf8'));
 const {people,records,bonus}=registry;
@@ -101,6 +102,15 @@ const visuals=`<section class="content-wide visuals-intro">${label('MUFU / 04','
 <section class="content-wide visuals-ending"><p>También existe una <a href="infografia.html">versión web accesible e imprimible</a>, con las relaciones completas, fuentes y notas de evidencia.</p></section>`;
 fs.writeFileSync('infografias.html',shell('Infografías visuales','infografias.html','visuals',visuals));
 
+for(const entry of bitacora){
+  const note=`<article class="content-wide archive-intro bitacora-entry" id="${entry.id}">${label(`Bitácora · día ${entry.day}`,`<time datetime="${entry.date}">${entry.dateLabel}</time>`)}<div class="intro-title"><h1>${esc(entry.title)}</h1><p>Una nota de ${esc(entry.author)} mientras la cápsula sigue cerrada.</p></div>
+<div class="bitacora-text">${entry.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}
+<h2>${esc(entry.questionLead)}</h2><p class="bitacora-question"><strong>${esc(entry.question)}</strong></p>
+<p class="source-note">Fuentes</p><div class="refs">${entry.sources.map(s=>`<a href="${s.url}">${esc(s.title)} ${icon('arrow-up-right')}</a>`).join('')}</div>
+<p class="source-note"><a href="index.html#cuenta">Volver a la cuenta</a> · <a href="archivo.html#custodia">Quién cuida la espera</a></p></div></article>`;
+  fs.writeFileSync(entry.page,shell(entry.title,entry.page,'note',note));
+}
+
 const home=load(fs.readFileSync('index.html','utf8').trimEnd());
 const homeStatus=home('.estatus').first().remove();
 home('#home-atlas').remove();
@@ -136,7 +146,7 @@ fs.writeFileSync('data/collection.json',JSON.stringify(data,null,2)+'\n');
 fs.writeFileSync('assets/data.js',`export default ${JSON.stringify(data).replace(/</g,'\\u003c')};\n`);
 fs.writeFileSync('assets/facts.js',`export default ${JSON.stringify(facts)};\n`);
 fs.writeFileSync('archive/condition-report-template.json',JSON.stringify({kind:'blank-template',date:null,responsible:null,wallCondition:null,plateInstalled:null,platePhoto:null,domainReviewed:null,offlineCopiesVerified:[],evidence:[],notes:null,physicalOpeningConfirmed:false},null,2)+'\n');
-const paths=['index.html','atlas.html','infografias.html','coleccion.html','archivo.html','infografia.html',...people.map(p=>p.url)];
+const paths=['index.html','atlas.html','infografias.html','coleccion.html','archivo.html','infografia.html',...bitacora.map(e=>e.page),...people.map(p=>p.url)];
 for(const page of [...paths,'404.html','ficha.html']){
   const $=load(fs.readFileSync(page,'utf8').trimEnd());
   $('link').filter((_,el)=>/fonts\.(googleapis|gstatic)\.com/.test($(el).attr('href')||'')).remove();
@@ -150,3 +160,4 @@ fs.writeFileSync('llms.txt',fs.readFileSync('llms.txt','utf8').replace('https://
 console.log(`Built ${paths.length} pages; ${records.length} original records + ${bonus.length} bonus; ${edges.length} connections.`);
 fs.appendFileSync('llms.txt',`\n## El trimestre compartido\n${sharedTrimester.statement}\n${sharedTrimester.confirmation}\n${sharedTrimester.note}\nMapa de los cruces: https://mufu.today/atlas.html#trimestre-compartido\n`);
 fs.appendFileSync('llms.txt',`\n${sharedTrimester.focus}\n${sharedTrimester.siteCredit}\n`);
+fs.appendFileSync('llms.txt',`\n## Bitácora de la espera\n${bitacora.map(e=>`- ${e.title} (${e.dateLabel}), por ${e.author}: https://mufu.today/${e.page}`).join('\n')}\n`);

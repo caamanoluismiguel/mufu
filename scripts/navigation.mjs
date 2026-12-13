@@ -10,6 +10,7 @@ export const destinations=[
 export function activeDestination(page){
   if(/^ficha(?:-\d+)?\.html$/.test(page))return 'coleccion.html';
   if(page==='infografia.html')return 'infografias.html';
+  if(/^dia-\d+\.html$/.test(page))return 'index.html';
   return page;
 }
 

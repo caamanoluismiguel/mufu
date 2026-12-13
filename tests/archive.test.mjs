@@ -69,13 +69,13 @@ test('graph and eight-module routes have valid endpoints and references',()=>{
   for(const [a,b,t] of edges){assert.ok(nodes.some(n=>n.id===a&&n.threads.includes(t)));assert.ok(nodes.some(n=>n.id===b&&n.threads.includes(t)));assert.ok(threads.some(n=>n.id===t));}
   for(const n of nodes)for(const s of n.sources)assert.ok(sources.some(x=>x.id===s));
 });
-test('all twenty pages share the same primary navigation and expanded index',()=>{
+test('all twenty-one pages share the same primary navigation and expanded index',()=>{
   const destinations=[
     ['index.html','El trimestre'],['atlas.html','Atlas'],['coleccion.html','53 objetos'],
     ['infografias.html','Infografías'],['archivo.html','Archivo'],['index.html#visita','Visita'],
   ];
   const pages=fs.readdirSync('.').filter(file=>file.endsWith('.html'));
-  assert.equal(pages.length,20);
+  assert.equal(pages.length,21);
   for(const page of pages){
     const $=load(fs.readFileSync(page,'utf8'));
     assert.equal($('.museum-header').length,1,page);
@@ -85,7 +85,7 @@ test('all twenty pages share the same primary navigation and expanded index',()=
     const index=$('#museum-index nav a').toArray().map(el=>[$(el).attr('href'),text($,$(el).find('b'))]);
     assert.deepEqual(menu,destinations,page);
     assert.deepEqual(index,destinations,page);
-    const active=page.startsWith('ficha')?'coleccion.html':page==='infografia.html'?'infografias.html':page;
+    const active=page.startsWith('ficha')?'coleccion.html':page==='infografia.html'?'infografias.html':/^dia-\d+\.html$/.test(page)?'index.html':page;
     const expected=page==='404.html'?[]:[active];
     for(const selector of ['.museum-header nav','#museum-index nav']){
       assert.deepEqual($(`${selector} a[aria-current="page"]`).map((_,el)=>$(el).attr('href')).get(),expected,page);
@@ -110,7 +110,7 @@ test('generated outputs are deterministic and match canonical data',()=>{
   assert.deepEqual(files.map(f=>hash(fs.readFileSync(f))),before);
   const data=JSON.parse(fs.readFileSync('data/collection.json'));assert.deepEqual(data.records,registry.records);assert.deepEqual(data.facts,facts);
 });
-test('visual redesign preserves the written content of all twenty pages',()=>{
+test('visual redesign preserves the written content of all twenty-one pages',()=>{
   execFileSync(process.execPath,['scripts/check-content.mjs']);
 });
 test('no contradictions, duplicate prose, broken anchors or voice-rule breaches',()=>{

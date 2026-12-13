@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {contributors,learningConnections} from '../../data/learning.mjs';
-const pages=['index.html','atlas.html','infografias.html','coleccion.html','archivo.html','infografia.html','ficha-02.html','404.html'];
+const pages=['index.html','atlas.html','infografias.html','coleccion.html','archivo.html','infografia.html','dia-100.html','ficha-02.html','404.html'];
 for(const width of [375,768,1440,1920]){
   test(`${width}px pages render with local assets, no horizontal overflow or accessibility violations`,async({page})=>{
     await page.setViewportSize({width,height:1000});

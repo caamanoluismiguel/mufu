@@ -470,3 +470,10 @@ body.dialog-open{overflow:hidden}
   .mufu-edition .collection-filters,.mufu-edition .node-inspector,.mufu-edition .visual-poster-copy{position:static}
   .mufu-edition .content-wide{padding-inline:0}
 }
+/* Bitácora de la espera: notas firmadas, una por página, a ancho de lectura. */
+.mufu-edition .bitacora-text{max-width:42rem;padding-bottom:5rem}
+.mufu-edition .bitacora-text>p{font:400 var(--type-reading)/1.8 var(--font-reading);margin-top:1.25rem}
+.mufu-edition .bitacora-text>h2{font-size:2.25rem;line-height:1.1;margin-top:3rem}
+.mufu-edition .bitacora-text>.bitacora-question{font-size:1.25rem;line-height:1.6;border-left:3px solid var(--brass);padding-left:1.25rem}
+.mufu-edition .bitacora-text>.bitacora-question strong{font-weight:500}
+.mufu-edition .bitacora-text>.source-note{margin-top:2.5rem!important}

@@ -18,6 +18,7 @@ apertura física; esta necesita documentación propia.
 - `coleccion.html`: 51 registros originales y dos bonus explícitamente desconocidos.
 - `archivo.html`: fuentes, niveles de evidencia, privacidad, custodia y correcciones.
 - `infografia.html`: síntesis accesible e imprimible de todo el trimestre.
+- `dia-100.html`: «Día 100 de 7.671», primera nota de la bitácora de la espera (`data/bitacora.mjs`).
 - `ficha-01.html` a `ficha-12.html`: páginas por autor, con 51 registros en total.
 - `ficha.html`: plantilla histórica sin publicar, en `noindex`.
 - `archive/`: versión original íntegra, manifiestos SHA-256 y edición descargable.

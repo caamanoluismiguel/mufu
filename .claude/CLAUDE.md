@@ -34,6 +34,7 @@ Las fuentes de verdad son:
 data/registry.json    los 51 registros + 2 bonus
 data/editorial.mjs    módulos del trimestre, hechos, nodos, hilos, fuentes, preguntas
 data/learning.mjs     docentes y cruces entre clases
+data/bitacora.mjs     notas firmadas de la espera, una página por nota (dia-100.html)
 index.html            la prosa de la portada y del recorrido
 ```
 
@@ -286,3 +287,21 @@ entrega**. Cuando lleguen:
 
 Después: `npm run build`, actualizar los pasajes tocados en el fixture, `npm run package`,
 y las dos baterías.
+
+## Cómo añadir una nota a la bitácora (2026-12-13)
+
+Las notas de la espera son texto de autor, firmado y aprobado por quien lo escribe. Van
+en `data/bitacora.mjs`, una entrada por nota, y `build.mjs` genera su página
+(`dia-NNN.html`), la añade al sitemap y a `llms.txt`. No se uniforman con la voz del
+sitio: solo se corrige la puntuación.
+
+1. Añade la entrada con `id`, `page`, `date`, `dateLabel`, `day`, `title`, `author`,
+   `paragraphs`, `questionLead`, `question` y `sources`.
+2. Enlázala desde la portada con una frase dentro de `#cuenta`, no en una sección
+   nueva (ver la trampa 4).
+3. Una página nueva sube el conteo de páginas: actualiza `pages.length` en
+   `tests/archive.test.mjs` y añade la página a la lista de `experience.spec.js`.
+4. Añade sus pasajes al fixture de contenido congelado, solo los tuyos.
+
+La primera es «Día 100 de 7.671», de Luis Miguel Caamaño, publicada el 13 de diciembre
+de 2026.
