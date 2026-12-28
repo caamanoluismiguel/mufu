@@ -3,7 +3,8 @@ import {destinations,activeDestination,siteHeader} from './navigation.mjs';
 export function visualEdition($,page,icon){
   $('link[href="assets/edition.css"],script[src="assets/edition.js"],#museum-index,#image-viewer,.index-toggle,.reading-progress,#home-visuals,.edition-utility').remove();
   $('head').append('<link rel="stylesheet" href="assets/edition.css">');
-  $('link[href="assets/typography.css"],link[href="assets/learning.css"],script[src="assets/learning.js"]').remove();
+  $('link[href="assets/typography.css"],link[href="assets/learning.css"],script[src="assets/learning.js"],script[src="assets/conteo.js"]').remove();
+  if(page!=='404.html')$('head').append('<script defer src="assets/conteo.js"></script>');
   if($('.learning-weave,.shared-intro').length)$('head').append('<link rel="stylesheet" href="assets/learning.css">');
   $('head').append('<link rel="stylesheet" href="assets/typography.css">');
   if($('[data-weave-controls]').length)$('body').append('<script type="module" src="assets/learning.js"></script>');

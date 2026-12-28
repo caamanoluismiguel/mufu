@@ -118,7 +118,8 @@ Las dos láminas de IA anteriores se conservan en `medios/` como borradores
 identificados, con sus limitaciones. La infografía web corregida es la versión
 de consulta. Las preguntas del archivo tienen respuestas editoriales con fuentes,
 no un modelo generativo encubierto. No se envían preguntas ni registros a un
-proveedor de IA; no hay analítica añadida ni credenciales en el cliente.
+proveedor de IA, ni hay credenciales en el cliente. Las visitas se cuentan sin
+cookies con GoatCounter (`assets/conteo.js`): solo totales, nunca lo que se busca.
 
 ## Límites y trabajo humano
 
